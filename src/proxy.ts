@@ -177,11 +177,5 @@ export default auth(async (req: NextRequest & { auth: { user: { id: string; role
 });
 
 export const config = {
-  // _next/webpack-hmr: el socket de Hot Reload de `next dev` — es una petición
-  // de upgrade HTTP que el Proxy no puede interceptar (no soporta ese
-  // protocolo). Si queda incluida, el handshake del WebSocket falla y aborta
-  // la hidratación de React completa (todo el sitio deja de responder a
-  // clics), aunque esto solo ocurre en desarrollo — una build de producción
-  // real no abre este socket.
-  matcher: ["/((?!_next/static|_next/image|_next/webpack-hmr|favicon.ico|public/).*)" ],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|public/).*)" ],
 };
